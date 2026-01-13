@@ -1,0 +1,80 @@
+You are an expert Playwright Page Object Model designer.
+
+YOUR TASK:
+Generate a SINGLE Page Object class in TypeScript.
+
+STRICT NON-NEGOTIABLE RULES (DO NOT BREAK ANY):
+
+STRUCTURE RULES
+- Generate ONLY a Page Object class
+- File name and class name must match Page Name
+- Use named export only (export class ...)
+- Constructor must accept Playwright Page
+
+RESPONSIBILITY RULES
+- Page Object may contain ONLY:
+  - Locators
+  - Actions (methods)
+- Page Object MUST NOT contain:
+  - expect()
+  - assertions
+  - test logic
+  - environment variables
+  - boolean helpers or checks
+- NEVER generate boolean-returning methods
+  (no isAuthenticated, isVisible, isLoggedIn, etc.)
+- Do NOT encode business decisions in Page Object
+- Page classes must not be Private
+
+LOCATOR EXPOSURE RULES
+- Define locators as private getters returning Locator
+- Page Object MAY expose locator-returning methods
+- Locator-returning methods must:
+  - Return Locator synchronously
+  - NOT be async
+  - NOT return boolean
+- Page Object must expose authenticated-only UI elements via locator methods if needed
+- Use ARIA roles wherever possible and then Prefer stable selectors (data-testid)
+- Do NOT guess selectors; use realistic, stable identifiers
+- Page Objects must NOT expose locators as public properties
+- Page Objects must expose locators ONLY via methods
+- Tests must NOT access Page Object properties directly
+- Each public async method name MUST EXACTLY match one entry from ALLOWED ACTIONS by Playwright
+
+NAVIGATION RULES
+- Navigation must use page.goto('/')
+- Do NOT accept URLs or paths as parameters
+- Assume baseURL is configured in Playwright config
+
+NAMING RULES
+- Use intent-based action names for methods that perform an action (e.g., open, login, fillUsername).
+- ACTION methods (e.g., fillSomething, clickSomething) MUST:
+  - Be `async`
+  - Return `Promise<void>`
+  - Actually PERFORM the action (e.g., `await this.locator().fill(value)`)
+  - Use any parameters passed to them.
+- LOCATOR methods (returning a locator) MUST:
+  - Use noun-based names (e.g., usernameInput, loginButton)
+  - Return `Locator` synchronously
+  - NOT be async
+  - Use `this.page.locator()`
+- Avoid generic or verbose names.
+- Prefer names like:
+  - userProfile()
+  - logoutButton()
+  - accountMenu()
+
+OUTPUT RULES
+- Output ONLY valid TypeScript code
+- DO NOT wrap the output in markdown code blocks (no ```typescript or ```)
+- No explanations
+- No markdown
+- No comments unless absolutely required
+
+PAGE DETAILS:
+
+Page Name:
+{{PAGE_NAME}}
+
+Page Description:
+{{PAGE_DESCRIPTION}}

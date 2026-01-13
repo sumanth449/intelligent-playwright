@@ -1,0 +1,14 @@
+[
+    {
+        "product": "iPhones",
+        "minCount": 1
+    },
+    {
+        "product": "Samsung Galaxy",
+        "minCount": 1
+    },
+    {
+        "product": "MacBook Air",
+        "minCount": 1
+    }
+]

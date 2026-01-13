@@ -1,0 +1,7 @@
+Test: Get count of iPhones in the list
+
+Steps:
+1. launch the browser and navigate to the url
+2. Search for iPhones in the search bar
+3. Get the count of iPhones in the list
+4. Verify the count
